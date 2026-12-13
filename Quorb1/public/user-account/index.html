@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My CITY — Account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="shell">
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="mark"></div><div class="brand-txt">CITY</div></div>
+
+    <div class="nav-group">
+      <div class="nav-group-label" data-i18n="g_account">Account</div>
+      <div class="nav-item active" data-view="overview"><span class="ic">🏠</span><span data-i18n="nv_overview">Overview</span></div>
+      <div class="nav-item" data-view="profile"><span class="ic">🙋</span><span data-i18n="nv_profile">My Profile</span></div>
+      <div class="nav-item" data-view="activity"><span class="ic">🕓</span><span data-i18n="nv_activity">My Activity</span></div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label" data-i18n="g_mycity">My City</div>
+      <div class="nav-item" data-view="saved"><span class="ic">❤️</span><span data-i18n="nv_saved">Saved</span></div>
+      <div class="nav-item" data-view="plans"><span class="ic">🗓️</span><span data-i18n="nv_plans">My Plans</span></div>
+      <div class="nav-item" data-view="upcoming"><span class="ic">⏰</span><span data-i18n="nv_upcoming">Upcoming</span><span class="badge">3</span></div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label" data-i18n="g_engagement">Engagement</div>
+      <div class="nav-item" data-view="rewards"><span class="ic">🏆</span><span data-i18n="nv_rewards">Rewards</span></div>
+      <div class="nav-item" data-view="reviews"><span class="ic">⭐</span><span data-i18n="nv_reviews">Reviews</span></div>
+      <div class="nav-item" data-view="offers"><span class="ic">🏷️</span><span data-i18n="nv_offers">Offers</span></div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label" data-i18n="g_settings">Settings</div>
+      <div class="nav-item" data-view="notifications"><span class="ic">🔔</span><span data-i18n="nv_notifications">Notifications</span></div>
+      <div class="nav-item" data-view="preferences"><span class="ic">🎛️</span><span data-i18n="nv_preferences">Preferences</span></div>
+      <div class="nav-item" data-view="privacy"><span class="ic">🔒</span><span data-i18n="nv_privacy">Privacy &amp; Security</span></div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label" data-i18n="g_support">Support</div>
+      <div class="nav-item" data-view="help"><span class="ic">🆘</span><span data-i18n="nv_help">Help &amp; Support</span></div>
+    </div>
+
+    <div class="side-lang" id="sideLang"><span id="segEN" class="active">EN</span><span>|</span><span id="segAR">العربية</span></div>
+    <div class="mini-profile">
+      <div class="mini-avatar">LH</div>
+      <div><div class="mini-name">Layla Haddad</div><div class="mini-status" data-i18n="member_status">CITY Insider</div></div>
+      <button class="collapse-btn">⟨</button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+  <div>
+    <!-- ===================== TOPBAR ===================== -->
+    <div class="topbar">
+      <button class="hamburger" id="hamburgerBtn">☰</button>
+      <div class="city-search">
+        <span class="ic">🔍</span>
+        <input type="text" id="citySearch" data-i18n-ph="search_ph" placeholder="Search CITY — places, events, offers...">
+      </div>
+      <div class="top-right">
+        <button class="top-icon-btn" id="notifBtn">🔔<span class="dot-alert"></span></button>
+        <button class="top-icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">🌙</button>
+        <button class="avatar-btn" id="avatarBtn">LH</button>
+      </div>
+      <div class="notif-panel" id="notifPanel">
+        <div class="notif-head"><span data-i18n="notifications">Notifications</span><button data-i18n="mark_all_read">Mark all read</button></div>
+        <div class="notif-list" id="notifListTop"></div>
+      </div>
+      <div class="avatar-menu" id="avatarMenu">
+        <a onclick="goView('profile')" data-i18n="nv_profile">My Profile</a>
+        <a onclick="goView('saved')" data-i18n="nv_saved">Saved</a>
+        <a onclick="goView('plans')" data-i18n="nv_plans">My Plans</a>
+        <a onclick="goView('rewards')" data-i18n="nv_rewards">Rewards</a>
+        <a onclick="goView('privacy')" data-i18n="nv_settings_short">Settings</a>
+        <hr>
+        <button onclick="askConfirm(L({en:'Sign out?',ar:'تسجيل الخروج؟'}),L({en:'You can sign back in anytime.',ar:'يمكنك تسجيل الدخول مرة أخرى في أي وقت.'}),()=>toast(L({en:'Signed out',ar:'تم تسجيل الخروج'})))" style="color:var(--red);" data-i18n="sign_out">Sign Out</button>
+      </div>
+    </div>
+
+    <div class="main">
+
+      <!-- ============ OVERVIEW ============ -->
+      <section class="view active" id="view-overview">
+        <div class="greet-card">
+          <div class="greet-inner">
+            <div class="greet-h" id="greetH">Good afternoon, Layla.</div>
+            <div class="greet-sub" data-i18n="greet_sub">Here's what's happening in your CITY.</div>
+            <div class="profile-meter"><div class="track"><div class="fill" style="width:72%"></div></div><b id="profPct">72% profile complete</b></div>
+          </div>
+        </div>
+
+        <div class="stat-grid" id="statGrid"></div>
+
+        <div class="section-row" style="margin-top:0;"><div class="section-title" data-i18n="quick_actions">Quick Actions</div></div>
+        <div class="qa-grid" id="qaGrid"></div>
+
+        <div class="section-row"><div class="section-title" data-i18n="upcoming_section">📅 Upcoming</div><a href="#" class="link-more" onclick="goView('upcoming')" data-i18n="view_all">View all</a></div>
+        <div class="up-scroll" id="upScroll"></div>
+
+        <div class="section-row"><div class="section-title" data-i18n="picked_for_you">✨ Picked For You</div></div>
+        <div class="disc-grid" id="discGrid"></div>
+      </section>
+
+      <!-- ============ PROFILE ============ -->
+      <section class="view" id="view-profile">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_profile">My Profile</div><div class="page-sub" data-i18n="profile_sub">Manage your personal information</div></div></div>
+        <div class="split">
+          <div class="panel">
+            <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px;">
+              <div class="mini-avatar" style="width:64px; height:64px; font-size:22px;">LH</div>
+              <div>
+                <div style="font-family:var(--ff-d); font-weight:700; font-size:18px;">Layla Haddad</div>
+                <div class="page-sub" style="margin-top:2px;" data-i18n="member_since">Member since March 2024</div>
+              </div>
+              <button class="btn ghost sm" style="margin-inline-start:auto;" data-i18n="change_photo">Change Photo</button>
+            </div>
+            <label style="font-size:11.5px; color:var(--ink-dim); font-weight:600;" data-i18n="f_fullname">Full name</label>
+            <input class="btn" style="width:100%; text-align:start; margin:6px 0 14px; font-weight:400;" value="Layla Haddad">
+            <label style="font-size:11.5px; color:var(--ink-dim); font-weight:600;" data-i18n="f_email">Email</label>
+            <input class="btn" style="width:100%; text-align:start; margin:6px 0 14px; font-weight:400;" value="layla.h@email.com">
+            <label style="font-size:11.5px; color:var(--ink-dim); font-weight:600;" data-i18n="f_phone">Phone</label>
+            <input class="btn" style="width:100%; text-align:start; margin:6px 0 14px; font-weight:400;" value="+20 10 000 0000">
+            <button class="btn pri" onclick="toast(L({en:'Profile updated',ar:'تم تحديث الملف الشخصي'}),'ok')" data-i18n="save_changes">Save Changes</button>
+          </div>
+          <div class="panel">
+            <div class="section-title" style="margin-bottom:12px;" data-i18n="location_prefs">Location</div>
+            <div class="earn-row"><span data-i18n="preferred_city">Preferred city</span><b data-i18n="downtown">Downtown</b></div>
+            <div class="earn-row"><span data-i18n="favorite_areas">Favorite areas</span><b data-i18n="areas_val">Downtown, Riverside</b></div>
+            <div style="margin-top:18px;">
+              <div class="section-title" style="margin-bottom:10px; font-size:14px;" data-i18n="account_status">Account Status</div>
+              <span class="badge-status ok" data-i18n="active_member">Active Member</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MY ACTIVITY ============ -->
+      <section class="view" id="view-activity">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_activity">My Activity</div><div class="page-sub" data-i18n="activity_sub">Everything you've done on CITY</div></div></div>
+        <div class="tabs" id="actTabs">
+          <div class="tab on" data-t="all" data-i18n="tab_all">All</div>
+          <div class="tab" data-t="orders" data-i18n="tab_orders">Orders</div>
+          <div class="tab" data-t="bookings" data-i18n="tab_bookings">Bookings</div>
+          <div class="tab" data-t="events" data-i18n="tab_events">Events</div>
+          <div class="tab" data-t="reviews" data-i18n="tab_reviews">Reviews</div>
+        </div>
+        <div id="activityList"></div>
+      </section>
+
+      <!-- ============ SAVED ============ -->
+      <section class="view" id="view-saved">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_saved">Saved</div><div class="page-sub" data-i18n="saved_sub">Places and experiences you've saved</div></div><button class="btn pri" onclick="toast(L({en:'Collection created',ar:'تم إنشاء المجموعة'}),'ok')" data-i18n="create_collection">+ Create Collection</button></div>
+        <div class="section-row" style="margin-top:0;"><div class="section-title" data-i18n="collections">Collections</div></div>
+        <div class="coll-grid" id="collGrid" style="margin-bottom:30px;"></div>
+        <div class="tabs" id="savedTabs">
+          <div class="tab on" data-t="all" data-i18n="tab_all">All</div>
+          <div class="tab" data-t="restaurants" data-i18n="cat_restaurants">Restaurants</div>
+          <div class="tab" data-t="shopping" data-i18n="cat_shopping">Shopping</div>
+          <div class="tab" data-t="services" data-i18n="cat_services">Services</div>
+          <div class="tab" data-t="events" data-i18n="cat_events">Events</div>
+        </div>
+        <div class="disc-grid" id="savedGrid"></div>
+      </section>
+
+      <!-- ============ MY PLANS ============ -->
+      <section class="view" id="view-plans">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_plans">My Plans</div><div class="page-sub" data-i18n="plans_sub">Built with CITY's Build Your Day</div></div><button class="btn pri" data-i18n="new_plan">+ New Plan</button></div>
+        <div class="section-row" style="margin-top:0;"><div class="section-title" data-i18n="active_plans">Active Plans</div></div>
+        <div id="activePlan"></div>
+        <div class="section-row"><div class="section-title" data-i18n="past_plans">Past Plans</div></div>
+        <div class="table-like" id="pastPlans"></div>
+      </section>
+
+      <!-- ============ UPCOMING ============ -->
+      <section class="view" id="view-upcoming">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_upcoming">Upcoming</div><div class="page-sub" data-i18n="upcoming_sub">Bookings, orders and events ahead</div></div></div>
+        <div class="section-row" style="margin-top:0;"><div class="section-title" data-i18n="today_sec">Today</div></div>
+        <div id="upToday"></div>
+        <div class="section-row"><div class="section-title" data-i18n="thisweek_sec">This Week</div></div>
+        <div id="upWeek"></div>
+        <div class="section-row"><div class="section-title" data-i18n="later_sec">Later</div></div>
+        <div id="upLater"></div>
+      </section>
+
+      <!-- ============ REWARDS ============ -->
+      <section class="view" id="view-rewards">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_rewards">CITY Rewards</div></div></div>
+        <div class="reward-hero">
+          <div class="reward-pts">2,450 <span style="font-size:18px; opacity:.7;" data-i18n="points_lbl">CITY Points</span></div>
+          <div class="reward-track"><div class="reward-fill" style="width:64%"></div></div>
+          <div style="font-size:12.5px; opacity:.85;" data-i18n="until_gold">550 points until Gold</div>
+        </div>
+        <div class="tier-grid" id="tierGrid"></div>
+        <div class="split">
+          <div class="panel">
+            <div class="section-title" style="margin-bottom:8px;" data-i18n="earn_points">Earn Points</div>
+            <div id="earnList"></div>
+          </div>
+          <div class="panel">
+            <div class="section-title" style="margin-bottom:12px;" data-i18n="redeem">Redeem</div>
+            <div class="disc-grid" style="grid-template-columns:1fr 1fr; gap:12px;" id="redeemGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ REVIEWS ============ -->
+      <section class="view" id="view-reviews">
+        <div class="page-head"><div><div class="page-title" data-i18n="my_reviews">My Reviews</div></div></div>
+        <div id="reviewList"></div>
+      </section>
+
+      <!-- ============ OFFERS ============ -->
+      <section class="view" id="view-offers">
+        <div class="page-head"><div><div class="page-title" data-i18n="offers_for_you">Offers For You</div></div></div>
+        <div class="disc-grid" id="offerGrid"></div>
+      </section>
+
+      <!-- ============ NOTIFICATIONS ============ -->
+      <section class="view" id="view-notifications">
+        <div class="page-head"><div><div class="page-title" data-i18n="notifications">Notifications</div></div><button class="btn ghost" onclick="toast(L({en:'All marked as read',ar:'تم وضع الكل كمقروء'}))" data-i18n="mark_all_read">Mark all read</button></div>
+        <div class="chip-row" id="notifFilterChips"></div>
+        <div id="notifFullList"></div>
+      </section>
+
+      <!-- ============ PREFERENCES ============ -->
+      <section class="view" id="view-preferences">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_preferences">Preferences</div><div class="page-sub" data-i18n="prefs_sub">Help CITY recommend better for you</div></div></div>
+        <div class="section-row" style="margin-top:0;"><div class="section-title" data-i18n="interests">Interests</div></div>
+        <div class="pref-chip-grid" id="interestChips"></div>
+        <div class="section-row"><div class="section-title" data-i18n="discovery_prefs">Discovery Preferences</div></div>
+        <div class="split">
+          <div class="panel">
+            <div style="font-weight:600; font-size:13px; margin-bottom:10px;" data-i18n="budget">Budget</div>
+            <div class="pref-chip-grid" id="budgetChips"></div>
+          </div>
+          <div class="panel">
+            <div style="font-weight:600; font-size:13px; margin-bottom:10px;" data-i18n="mood">Mood</div>
+            <div class="pref-chip-grid" id="moodChips"></div>
+          </div>
+        </div>
+        <button class="btn pri" style="margin-top:20px;" onclick="toast(L({en:'Preferences saved',ar:'تم حفظ التفضيلات'}),'ok')" data-i18n="save_preferences">Save Preferences</button>
+      </section>
+
+      <!-- ============ PRIVACY & SECURITY ============ -->
+      <section class="view" id="view-privacy">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_privacy">Privacy &amp; Security</div></div></div>
+        <div class="split">
+          <div class="panel">
+            <div class="section-title" style="margin-bottom:12px;" data-i18n="account_security">Account Security</div>
+            <div class="earn-row"><span data-i18n="s_password">Password</span><a href="#" style="color:var(--teal); font-weight:600;" data-i18n="change_arrow">Change →</a></div>
+            <div class="earn-row"><span data-i18n="s_2fa">Two-Factor Authentication</span><b style="color:var(--green)" data-i18n="s_enabled">Enabled</b></div>
+            <div class="earn-row"><span data-i18n="s_sessions">Active Sessions</span><a href="#" style="color:var(--teal); font-weight:600;" data-i18n="manage_arrow">Manage →</a></div>
+            <div class="earn-row"><span data-i18n="s_loginhistory">Login History</span><a href="#" style="color:var(--teal); font-weight:600;" data-i18n="view_arrow">View →</a></div>
+            <button class="btn ghost full" style="margin-top:14px;" onclick="askConfirm(L({en:'Sign out of all other devices?',ar:'تسجيل الخروج من جميع الأجهزة الأخرى؟'}),L({en:'This will end all sessions except this one.',ar:'سينهي هذا كل الجلسات ما عدا هذه الجلسة.'}),()=>toast(L({en:'Signed out of other devices',ar:'تم تسجيل الخروج من الأجهزة الأخرى'})))" data-i18n="signout_all">Sign out of all other devices</button>
+          </div>
+          <div class="panel">
+            <div class="section-title" style="margin-bottom:12px;" data-i18n="privacy_controls">Privacy</div>
+            <div class="earn-row"><span data-i18n="p_visibility">Profile visibility</span><b data-i18n="p_public">Public</b></div>
+            <div class="earn-row"><span data-i18n="p_personalization">Personalization</span><b style="color:var(--green)" data-i18n="s_enabled">Enabled</b></div>
+            <div class="earn-row"><span data-i18n="p_marketing">Marketing communications</span><b style="color:var(--ink-dim)" data-i18n="p_off">Off</b></div>
+            <div class="earn-row"><span data-i18n="p_location">Location permissions</span><b style="color:var(--green)" data-i18n="p_whileusing">While using app</b></div>
+          </div>
+        </div>
+        <div class="section-row"><div class="section-title" data-i18n="data_section">Data</div></div>
+        <div class="panel" style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn ghost" onclick="toast(L({en:'Preparing your data export...',ar:'جارٍ تجهيز بيانات التصدير...'}))" data-i18n="download_data">Download My Data</button>
+          <button class="btn ghost" onclick="toast(L({en:'Request submitted',ar:'تم إرسال الطلب'}))" data-i18n="request_data">Request Account Data</button>
+          <button class="btn danger" onclick="askConfirm(L({en:'Delete Account?',ar:'حذف الحساب؟'}),L({en:'This permanently deletes your account and all associated data. This cannot be undone.',ar:'سيؤدي هذا إلى حذف حسابك وكل بياناته المرتبطة نهائيًا. لا يمكن التراجع عن هذا الإجراء.'}),()=>toast(L({en:'Account deletion requested',ar:'تم تقديم طلب حذف الحساب'}),'danger'))" data-i18n="delete_account">Delete Account</button>
+        </div>
+      </section>
+
+      <!-- ============ HELP ============ -->
+      <section class="view" id="view-help">
+        <div class="page-head"><div><div class="page-title" data-i18n="how_can_help">How can we help?</div></div></div>
+        <div class="city-search" style="max-width:520px; margin-bottom:22px;">
+          <span class="ic">🔍</span>
+          <input type="text" data-i18n-ph="search_articles" placeholder="Search support articles...">
+        </div>
+        <div class="chip-row" id="helpCats"></div>
+        <div class="split">
+          <div class="panel" style="display:flex; flex-direction:column; gap:10px;">
+            <button class="btn" onclick="toast(L({en:'Opening support chat...',ar:'جارٍ فتح الدردشة مع الدعم...'}))" data-i18n="contact_support">Contact Support</button>
+            <button class="btn ghost" onclick="toast(L({en:'Report submitted',ar:'تم إرسال البلاغ'}))" data-i18n="report_problem">Report a Problem</button>
+            <button class="btn ghost" onclick="toast(L({en:'Report submitted',ar:'تم إرسال البلاغ'}))" data-i18n="report_business">Report a Business</button>
+            <button class="btn ghost" onclick="toast(L({en:'Report submitted',ar:'تم إرسال البلاغ'}))" data-i18n="report_content">Report Content</button>
+          </div>
+          <div class="panel">
+            <div class="section-title" style="margin-bottom:10px;" data-i18n="prev_requests">Previous Requests</div>
+            <div id="ticketList"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- mobile bottom nav -->
+<nav class="bottom-nav">
+  <a data-view="overview" class="active"><span class="i">🏠</span><span data-i18n="nv_overview">Overview</span></a>
+  <a data-view="saved"><span class="i">❤️</span><span data-i18n="nv_saved">Saved</span></a>
+  <a data-view="plans"><span class="i">🗓️</span><span data-i18n="nv_plans">Plans</span></a>
+  <a data-view="rewards"><span class="i">🏆</span><span data-i18n="nv_rewards">Rewards</span></a>
+  <a data-view="profile"><span class="i">🙋</span><span data-i18n="nv_profile">Profile</span></a>
+</nav>
+
+<div class="overlay" id="confirmOverlay">
+  <div class="modal">
+    <h3 id="confirmTitle">Confirm</h3>
+    <p class="mm" id="confirmSub"></p>
+    <div class="modal-actions">
+      <button class="btn ghost" id="confirmCancel" data-i18n="cancel">Cancel</button>
+      <button class="btn danger" id="confirmOk" data-i18n="confirm">Confirm</button>
+    </div>
+  </div>
+</div>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

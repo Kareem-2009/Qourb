@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CITY Seller Hub — Urban Coffee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="shell">
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="mark"></div>
+      <div class="brand-txt"><span data-i18n="hub_title">CITY</span><small data-i18n="hub_sub">SELLER HUB</small></div>
+      <button class="collapse-btn" id="collapseBtn">⟨</button>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-label" data-i18n="g_overview">Overview</div>
+      <div class="nav-item active" data-view="dashboard"><span class="ic">🏠</span><span data-i18n="nv_dashboard">Dashboard</span></div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label" data-i18n="g_mybiz">My Business</div>
+      <div class="nav-item" data-view="profile"><span class="ic">🏬</span><span data-i18n="nv_profile">Business Profile</span></div>
+      <div class="nav-item" data-view="branches"><span class="ic">📍</span><span data-i18n="nv_branches">Branches</span></div>
+      <div class="nav-item" data-view="catalog"><span class="ic">📦</span><span data-i18n="nv_catalog">Products &amp; Services</span></div>
+      <div class="nav-item" data-view="availability"><span class="ic">🗓️</span><span data-i18n="nv_availability">Availability</span></div>
+      <div class="nav-item" data-view="team"><span class="ic">👥</span><span data-i18n="nv_team">Team</span></div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label" data-i18n="g_ops">Operations</div>
+      <div class="nav-item" data-view="orders"><span class="ic">🧾</span><span data-i18n="nv_orders">Orders</span><span class="badge">7</span></div>
+      <div class="nav-item" data-view="bookings"><span class="ic">📅</span><span data-i18n="nv_bookings">Bookings</span><span class="badge">4</span></div>
+      <div class="nav-item" data-view="customers"><span class="ic">🙋</span><span data-i18n="nv_customers">Customers</span></div>
+      <div class="nav-item" data-view="inbox"><span class="ic">💬</span><span data-i18n="nv_inbox">Inbox</span></div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label" data-i18n="g_growth">Growth</div>
+      <div class="nav-item" data-view="analytics"><span class="ic">📈</span><span data-i18n="nv_analytics">Analytics</span></div>
+      <div class="nav-item" data-view="searchinsights"><span class="ic">🔎</span><span data-i18n="nv_searchinsights">Search Insights</span></div>
+      <div class="nav-item" data-view="marketinsights"><span class="ic">📊</span><span data-i18n="nv_marketinsights">Market Insights</span></div>
+      <div class="nav-item" data-view="offers"><span class="ic">🏷️</span><span data-i18n="nv_offers">Offers</span></div>
+      <div class="nav-item" data-view="posts"><span class="ic">📣</span><span data-i18n="nv_posts">Posts</span></div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label" data-i18n="g_reputation">Reputation</div>
+      <div class="nav-item" data-view="reviews"><span class="ic">⭐</span><span data-i18n="nv_reviews">Reviews</span><span class="badge">3</span></div>
+      <div class="nav-item" data-view="health"><span class="ic">💚</span><span data-i18n="nv_health">Account Health</span></div>
+      <div class="nav-item" data-view="verification"><span class="ic">✅</span><span data-i18n="nv_verification">Verification</span></div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label" data-i18n="g_finance">Finance</div>
+      <div class="nav-item" data-view="earnings"><span class="ic">💰</span><span data-i18n="nv_earnings">Earnings</span></div>
+      <div class="nav-item" data-view="transactions"><span class="ic">🧮</span><span data-i18n="nv_transactions">Transactions</span></div>
+      <div class="nav-item" data-view="payouts"><span class="ic">🏦</span><span data-i18n="nv_payouts">Payouts</span></div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label" data-i18n="g_account">Account</div>
+      <div class="nav-item" data-view="notifications"><span class="ic">🔔</span><span data-i18n="nv_notifications">Notifications</span></div>
+      <div class="nav-item" data-view="settings"><span class="ic">⚙️</span><span data-i18n="nv_settings">Settings</span></div>
+      <div class="nav-item" data-view="help"><span class="ic">🆘</span><span data-i18n="nv_help">Help &amp; Support</span></div>
+    </div>
+  </aside>
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+  <div>
+    <!-- ===================== TOPBAR ===================== -->
+    <div class="topbar">
+      <button class="hamburger" id="hamburgerBtn">☰</button>
+      <div class="gsearch">
+        <span class="gs-ic">🔍</span>
+        <input type="text" id="globalSearch" data-i18n-ph="gs_ph" placeholder="Search products, orders, customers, bookings...">
+      </div>
+      <div class="top-right">
+        <div class="branch-select">🏬 <span data-i18n="branch_all">All Branches</span></div>
+        <button class="lang-toggle" id="langToggle"><span id="segEN" class="active">EN</span><span>|</span><span id="segAR">العربية</span></button>
+        <button class="top-icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">🌙</button>
+        <button class="top-icon-btn" id="notifBtn">🔔<span class="dot-alert"></span></button>
+        <button class="top-icon-btn" title="Help">❓</button>
+        <div class="avatar">UC</div>
+      </div>
+      <div class="notif-panel" id="notifPanel">
+        <div class="notif-head"><span data-i18n="notif_center">Notifications</span><button data-i18n="mark_read">Mark all read</button></div>
+        <div class="notif-list" id="notifList"></div>
+      </div>
+    </div>
+
+    <div class="main">
+
+      <!-- ============ DASHBOARD ============ -->
+      <section class="view active" id="view-dashboard">
+        <div class="greet-card">
+          <div class="greet-top">
+            <div>
+              <div class="greet-h" id="greetH">Good afternoon, Urban Coffee</div>
+              <div class="greet-sub" data-i18n="greet_sub">Here's how your business is doing today.</div>
+            </div>
+            <div class="greet-badges">
+              <div class="status-pill"><span class="d"></span><span data-i18n="status_open">OPEN</span></div>
+              <div class="status-pill verified"><span class="d"></span><span data-i18n="status_verified">Verified Business ✓</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="section-row"><div class="section-title" data-i18n="quick_actions">⚡ Quick Actions</div></div>
+        <div class="qa-grid" id="qaGrid"></div>
+
+        <div class="split" style="margin-top:30px;">
+          <div>
+            <div class="section-row" style="margin-top:0;"><div class="section-title" data-i18n="todays_activity">🕒 Today's Activity</div></div>
+            <div class="panel"><div class="timeline" id="activityTl"></div></div>
+          </div>
+          <div>
+            <div class="section-row" style="margin-top:0;"><div class="section-title" data-i18n="needs_attention">🎯 Needs Your Attention</div></div>
+            <div class="attn-list" id="attnList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BUSINESS PROFILE ============ -->
+      <section class="view" id="view-profile">
+        <div class="page-head">
+          <div><div class="page-title" data-i18n="nv_profile">My Business</div><div class="page-sub" data-i18n="profile_sub">Manage how customers see you on CITY</div></div>
+          <button class="btn ghost" id="viewPublicBtn" data-i18n="view_public">View Public Profile →</button>
+        </div>
+        <div class="split">
+          <div class="panel">
+            <div class="section-title" style="margin-bottom:16px;" data-i18n="basic_info">Basic Information</div>
+            <label style="font-size:11.5px; color:var(--ink-dim); font-weight:600;" data-i18n="f_bizname">Business name</label>
+            <input class="tf-search" style="width:100%; margin:6px 0 14px;" value="Urban Coffee">
+            <label style="font-size:11.5px; color:var(--ink-dim); font-weight:600;" data-i18n="f_desc">Description</label>
+            <textarea class="tf-search" style="width:100%; margin:6px 0 14px; min-height:70px;">Specialty coffee roasted in-house, cozy seating, fast wifi.</textarea>
+            <div class="chart-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div><label style="font-size:11.5px; color:var(--ink-dim); font-weight:600;" data-i18n="f_category">Category</label><input class="tf-search" style="width:100%; margin-top:6px;" value="Cafés"></div>
+              <div><label style="font-size:11.5px; color:var(--ink-dim); font-weight:600;" data-i18n="f_phone">Phone</label><input class="tf-search" style="width:100%; margin-top:6px;" value="+20 10 000 0000"></div>
+            </div>
+            <button class="btn pri" style="margin-top:16px;" onclick="toast(currentLang==='ar'?'تم حفظ التغييرات':'Changes saved','ok')" data-i18n="save_changes">Save Changes</button>
+          </div>
+          <div>
+            <div class="panel" style="margin-bottom:16px;">
+              <div class="section-title" style="margin-bottom:10px;" data-i18n="profile_completion">Profile Completion</div>
+              <div style="font-family:var(--ff-d); font-size:28px; font-weight:700; margin-bottom:8px;">87%</div>
+              <div class="progress-track" style="margin-bottom:14px;"><div class="progress-fill" style="width:87%"></div></div>
+              <div class="legend-row"><span data-i18n="rec_cover">Add cover image</span><b style="color:var(--green)">+3%</b></div>
+              <div class="legend-row"><span data-i18n="rec_desc">Add business description</span><b style="color:var(--green)">+5%</b></div>
+              <div class="legend-row"><span data-i18n="rec_services">Add services</span><b style="color:var(--green)">+5%</b></div>
+              <button class="btn pri" style="width:100%; margin-top:12px;" data-i18n="complete_profile">Complete Profile</button>
+            </div>
+            <div class="panel">
+              <div class="section-title" style="margin-bottom:10px;" data-i18n="opening_hours">Opening Hours</div>
+              <div class="legend-row"><span data-i18n="d_sat">Saturday</span><b>10:00 – 22:00</b></div>
+              <div class="legend-row"><span data-i18n="d_sun">Sunday</span><b>10:00 – 22:00</b></div>
+              <div class="legend-row"><span data-i18n="d_mon">Monday</span><b style="color:var(--red)" data-i18n="closed">Closed</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BRANCHES ============ -->
+      <section class="view" id="view-branches">
+        <div class="page-head">
+          <div><div class="page-title" data-i18n="nv_branches">Branches</div><div class="page-sub" data-i18n="branches_sub">3 locations</div></div>
+          <button class="btn pri" data-i18n="add_branch">+ Add Branch</button>
+        </div>
+        <div class="branch-grid" id="branchGrid"></div>
+      </section>
+
+      <!-- ============ CATALOG ============ -->
+      <section class="view" id="view-catalog">
+        <div class="page-head">
+          <div><div class="page-title" data-i18n="nv_catalog">Catalog</div><div class="page-sub" data-i18n="catalog_sub">Products and services you offer</div></div>
+          <button class="btn pri" id="addProductBtn" data-i18n="add_product">+ Add Product</button>
+        </div>
+        <div class="tabs" id="catalogTabs">
+          <div class="tab on" data-t="products" data-i18n="tab_products">Products</div>
+          <div class="tab" data-t="services" data-i18n="tab_services">Services</div>
+          <div class="tab" data-t="drafts" data-i18n="tab_drafts">Drafts</div>
+          <div class="tab" data-t="pending" data-i18n="tab_pending">Pending Review</div>
+          <div class="tab" data-t="rejected" data-i18n="tab_rejected">Rejected</div>
+        </div>
+        <div class="cat-grid" id="catalogGrid"></div>
+      </section>
+
+      <!-- ============ AVAILABILITY ============ -->
+      <section class="view" id="view-availability">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_availability">Availability</div><div class="page-sub" data-i18n="avail_sub">Working hours, breaks and capacity</div></div></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th data-i18n="col_day">Day</th><th data-i18n="col_hours">Hours</th><th data-i18n="col_break">Break</th><th data-i18n="col_duration">Slot Duration</th><th data-i18n="col_capacity">Capacity</th><th></th></tr></thead>
+          <tbody id="availTbody"></tbody>
+        </table></div>
+      </section>
+
+      <!-- ============ TEAM ============ -->
+      <section class="view" id="view-team">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_team">Team</div><div class="page-sub" data-i18n="team_sub">Staff, roles and performance</div></div><button class="btn pri" data-i18n="add_member">+ Add Member</button></div>
+        <div class="branch-grid" id="teamGrid"></div>
+      </section>
+
+      <!-- ============ ORDERS ============ -->
+      <section class="view" id="view-orders">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_orders">Orders</div><div class="page-sub" data-i18n="orders_sub">7 orders today</div></div></div>
+        <div class="order-board" id="orderBoard"></div>
+      </section>
+
+      <!-- ============ BOOKINGS ============ -->
+      <section class="view" id="view-bookings">
+        <div class="page-head">
+          <div><div class="page-title" data-i18n="nv_bookings">Bookings</div><div class="page-sub" data-i18n="bookings_sub">Today's schedule</div></div>
+          <div class="range-tabs"><button class="on" data-i18n="cal_day">Day</button><button data-i18n="cal_week">Week</button><button data-i18n="cal_month">Month</button></div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </section>
+
+      <!-- ============ CUSTOMERS ============ -->
+      <section class="view" id="view-customers">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_customers">Customers</div><div class="page-sub" data-i18n="customers_sub">Aggregated insights, privacy-respecting</div></div></div>
+        <div class="kpi-grid" style="grid-template-columns:repeat(5,1fr);" id="custKpis"></div>
+        <div class="section-row"><div class="section-title" data-i18n="customer_journey">🧭 Customer Journey</div></div>
+        <div class="panel">
+          <div class="funnel">
+            <div class="funnel-step">4,200 <span data-i18n="fn_search">searches</span></div>
+            <div class="funnel-arrow">↓</div>
+            <div class="funnel-step">1,240 <span data-i18n="fn_profile">profile visits</span></div>
+            <div class="funnel-arrow">↓</div>
+            <div class="funnel-step">480 <span data-i18n="fn_product">product/service views</span></div>
+            <div class="funnel-arrow">↓</div>
+            <div class="funnel-step">92 <span data-i18n="fn_booking">bookings</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ INBOX ============ -->
+      <section class="view" id="view-inbox">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_inbox">Inbox</div><div class="page-sub" data-i18n="inbox_sub">Customer, booking and order conversations</div></div></div>
+        <div class="tabs"><div class="tab on" data-i18n="tab_customers">Customers</div><div class="tab" data-i18n="tab_bookingsT">Bookings</div><div class="tab" data-i18n="tab_ordersT">Orders</div><div class="tab" data-i18n="tab_support">Support</div></div>
+        <div class="panel">
+          <div style="font-weight:700; margin-bottom:6px;">Ahmed M.</div>
+          <div style="font-size:13px; color:var(--ink-soft); margin-bottom:14px;" id="inboxMsg">"Do you have availability at 7 PM?"</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn sm" onclick="toast(currentLang==='ar'?'تم الإرسال':'Reply sent','ok')" data-i18n="qr_yes">Yes, we're available.</button>
+            <button class="btn sm" onclick="toast(currentLang==='ar'?'تم الإرسال':'Reply sent','ok')" data-i18n="qr_next">Next availability is 8 PM.</button>
+            <button class="btn sm ghost" onclick="toast(currentLang==='ar'?'تم الإرسال':'Reply sent','ok')" data-i18n="qr_book">Please book through CITY.</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ANALYTICS ============ -->
+      <section class="view" id="view-analytics">
+        <div class="page-head">
+          <div><div class="page-title" data-i18n="nv_analytics">Analytics</div><div class="page-sub" data-i18n="analytics_sub">Understand how your business is performing</div></div>
+          <div class="range-tabs" id="anRange"><button data-r="today">Today</button><button class="on" data-r="7d">7d</button><button data-r="30d">30d</button><button data-r="3m">3m</button></div>
+        </div>
+        <div class="split">
+          <div class="panel"><div class="chart-box" id="anChart"></div></div>
+          <div class="panel"><div class="legend-list" id="anLegend"></div></div>
+        </div>
+      </section>
+
+      <!-- ============ SEARCH INSIGHTS ============ -->
+      <section class="view" id="view-searchinsights">
+        <div class="page-head"><div><div class="page-title" data-i18n="si_title">How Customers Find You</div><div class="page-sub" data-i18n="si_sub">Search terms leading to your business</div></div></div>
+        <div class="si-list" id="siList"></div>
+        <div class="section-row"><div class="section-title" data-i18n="so_title">💡 Search Opportunities</div></div>
+        <div class="opp-card">
+          <div style="font-size:13.5px; margin-bottom:10px;"><span data-i18n="opp_text1">Customers near you searched for</span> <b data-i18n="opp_text2">"kids haircut" 420 times this month.</b></div>
+          <div style="font-size:12.5px; color:var(--ink-soft); margin-bottom:12px;" data-i18n="opp_text3">You don't currently offer this service.</div>
+          <button class="btn pri" onclick="toast(currentLang==='ar'?'تمت إضافة الخدمة إلى المسودات':'Service added to drafts','ok')" data-i18n="add_this_service">Add This Service</button>
+        </div>
+      </section>
+
+      <!-- ============ MARKET INSIGHTS ============ -->
+      <section class="view" id="view-marketinsights">
+        <div class="page-head"><div><div class="page-title" data-i18n="mi_title">Your Market</div><div class="page-sub" data-i18n="mi_sub">Aggregated benchmarks — no confidential competitor data</div></div></div>
+        <div class="split">
+          <div class="panel">
+            <div class="legend-row"><span data-i18n="mi_price">Your price</span><b>150 EGP</b></div>
+            <div class="legend-row"><span data-i18n="mi_areaavg">Area average</span><b>175 EGP</b></div>
+            <div class="legend-row"><span data-i18n="mi_rating">Your rating</span><b>4.8</b></div>
+            <div class="legend-row"><span data-i18n="mi_areaavgrating">Area average rating</span><b>4.4</b></div>
+            <div class="legend-row"><span data-i18n="mi_response">Your response time</span><b>6 min</b></div>
+            <div class="legend-row"><span data-i18n="mi_areaavgresponse">Area average response</span><b>14 min</b></div>
+          </div>
+          <div class="panel" style="display:flex; align-items:center; justify-content:center; text-align:center;">
+            <div>
+              <div style="font-family:var(--ff-d); font-size:32px; font-weight:700; color:var(--teal);">76%</div>
+              <div style="font-size:13px; color:var(--ink-soft);" data-i18n="mi_perform">You're performing better than 76% of similar businesses in your area.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ OFFERS ============ -->
+      <section class="view" id="view-offers">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_offers">Marketing &amp; Offers</div><div class="page-sub" data-i18n="offers_sub">Discounts, promotions and campaigns</div></div><button class="btn pri" id="createOfferBtn" data-i18n="create_offer">+ Create Offer</button></div>
+        <div class="cat-grid" id="offerGrid"></div>
+      </section>
+
+      <!-- ============ POSTS ============ -->
+      <section class="view" id="view-posts">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_posts">Posts</div><div class="page-sub" data-i18n="posts_sub">Updates, announcements and new arrivals</div></div><button class="btn pri" data-i18n="create_post">+ Create Post</button></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th data-i18n="col_post">Post</th><th data-i18n="col_type">Type</th><th data-i18n="col_date">Date</th><th data-i18n="col_status">Status</th><th></th></tr></thead>
+          <tbody id="postTbody"></tbody>
+        </table></div>
+      </section>
+
+      <!-- ============ REVIEWS ============ -->
+      <section class="view" id="view-reviews">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_reviews">Reviews</div><div class="page-sub" data-i18n="reviews_sub">4.8 ⭐ · 684 reviews</div></div></div>
+        <div class="split">
+          <div>
+            <div id="reviewList"></div>
+          </div>
+          <div>
+            <div class="panel" style="margin-bottom:16px;">
+              <div style="font-family:var(--ff-d); font-size:30px; font-weight:700;">4.8 ⭐</div>
+              <div style="font-size:12.5px; color:var(--ink-soft); margin-bottom:14px;">684 reviews</div>
+              <div class="rev-bar-row"><span class="lbl">★★★★★</span><div class="rev-bar-track"><div class="rev-bar-fill" style="width:72%"></div></div><span>72%</span></div>
+              <div class="rev-bar-row"><span class="lbl">★★★★</span><div class="rev-bar-track"><div class="rev-bar-fill" style="width:18%"></div></div><span>18%</span></div>
+              <div class="rev-bar-row"><span class="lbl">★★★</span><div class="rev-bar-track"><div class="rev-bar-fill" style="width:7%"></div></div><span>7%</span></div>
+              <div class="rev-bar-row"><span class="lbl">★★</span><div class="rev-bar-track"><div class="rev-bar-fill" style="width:2%"></div></div><span>2%</span></div>
+              <div class="rev-bar-row"><span class="lbl">★</span><div class="rev-bar-track"><div class="rev-bar-fill" style="width:1%"></div></div><span>1%</span></div>
+            </div>
+            <div class="panel">
+              <div class="section-title" style="margin-bottom:10px;" data-i18n="cust_feedback">Customer Feedback</div>
+              <div class="legend-row"><span data-i18n="fb_service">Service</span><span class="badge-status ok" data-i18n="fb_positive">Positive</span></div>
+              <div class="legend-row"><span data-i18n="fb_clean">Cleanliness</span><span class="badge-status ok" data-i18n="fb_positive">Positive</span></div>
+              <div class="legend-row"><span data-i18n="fb_price">Price</span><span class="badge-status ok" data-i18n="fb_positive">Positive</span></div>
+              <div class="legend-row"><span data-i18n="fb_wait">Waiting Time</span><span class="badge-status warn" data-i18n="fb_needsimprove">Needs improvement</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ACCOUNT HEALTH ============ -->
+      <section class="view" id="view-health">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_health">Account Health</div><div class="page-sub" data-i18n="health_sub">What affects your standing on CITY</div></div></div>
+        <div class="split">
+          <div class="panel" style="text-align:center;">
+            <div style="font-family:var(--ff-d); font-size:44px; font-weight:700; color:var(--green);">94<span style="font-size:18px; color:var(--ink-dim)">/100</span></div>
+            <div class="badge-status ok" style="margin-top:6px;" data-i18n="good_standing">GOOD STANDING</div>
+            <div class="progress-track" style="margin-top:16px;"><div class="progress-fill" style="width:94%"></div></div>
+          </div>
+          <div class="panel">
+            <div class="legend-row"><span data-i18n="h_verification">Verification</span><b style="color:var(--green)">✓</b></div>
+            <div class="legend-row"><span data-i18n="h_warnings">Warnings</span><b>0</b></div>
+            <div class="legend-row"><span data-i18n="h_strikes">Strikes</span><b>0</b></div>
+            <div class="legend-row"><span data-i18n="h_rejected">Rejected uploads</span><b>1</b></div>
+            <div class="legend-row"><span data-i18n="h_reports">Customer reports</span><b>2</b></div>
+          </div>
+        </div>
+        <div class="section-row"><div class="section-title" data-i18n="content_status">📄 Content Status</div></div>
+        <div class="panel">
+          <div style="font-weight:700; margin-bottom:4px;" data-i18n="listing_removed">Listing removed</div>
+          <div style="font-size:12.5px; color:var(--ink-soft); margin-bottom:12px;" data-i18n="removed_reason">Reason: Content policy violation</div>
+          <div style="display:flex; gap:8px;"><button class="btn sm ghost" data-i18n="view_details">View Details</button><button class="btn sm" onclick="toast(currentLang==='ar'?'تم إرسال الاستئناف':'Appeal submitted')" data-i18n="appeal">Appeal</button></div>
+        </div>
+      </section>
+
+      <!-- ============ VERIFICATION ============ -->
+      <section class="view" id="view-verification">
+        <div class="page-head"><div><div class="page-title" data-i18n="vc_title">Verification Center</div><div class="page-sub" data-i18n="vc_sub">Trust signals shown to customers</div></div></div>
+        <div class="panel" style="text-align:center; margin-bottom:18px;">
+          <div style="font-family:var(--ff-d); font-size:22px; font-weight:700; color:var(--green);" data-i18n="verified_badge">VERIFIED ✓</div>
+        </div>
+        <div class="legend-list">
+          <div class="legend-row"><span data-i18n="vc_bizinfo">Business Information</span><b style="color:var(--green)">✓</b></div>
+          <div class="legend-row"><span data-i18n="vc_contact">Contact Information</span><b style="color:var(--green)">✓</b></div>
+          <div class="legend-row"><span data-i18n="vc_bizver">Business Verification</span><b style="color:var(--green)">✓</b></div>
+          <div class="legend-row"><span data-i18n="vc_payment">Payment Setup</span><b style="color:var(--green)">✓</b></div>
+        </div>
+      </section>
+
+      <!-- ============ FINANCE ============ -->
+      <section class="view" id="view-earnings">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_earnings">Finance</div><div class="page-sub" data-i18n="finance_sub">Earnings overview</div></div></div>
+        <div class="kpi-grid" style="grid-template-columns:repeat(5,1fr);" id="financeKpis"></div>
+      </section>
+      <section class="view" id="view-transactions">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_transactions">Transactions</div><div class="page-sub" data-i18n="tx_sub">All financial activity</div></div></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th data-i18n="col_tx">Transaction</th><th data-i18n="col_customer">Customer</th><th data-i18n="col_amount">Amount</th><th data-i18n="col_fee">CITY Fee</th><th data-i18n="col_net">Net</th><th data-i18n="col_status">Status</th><th data-i18n="col_date">Date</th></tr></thead>
+          <tbody id="txTbody"></tbody>
+        </table></div>
+      </section>
+      <section class="view" id="view-payouts">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_payouts">Payout History</div><div class="page-sub" data-i18n="payout_sub">Transfers to your bank account</div></div></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th data-i18n="col_payoutid">Payout ID</th><th data-i18n="col_amount">Amount</th><th data-i18n="col_method">Method</th><th data-i18n="col_date">Date</th><th data-i18n="col_status">Status</th></tr></thead>
+          <tbody id="payoutTbody"></tbody>
+        </table></div>
+      </section>
+
+      <!-- ============ NOTIFICATIONS full ============ -->
+      <section class="view" id="view-notifications">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_notifications">Notifications</div><div class="page-sub" data-i18n="notif_sub_full">Orders, bookings, reviews, moderation and more</div></div></div>
+        <div class="attn-list" id="fullNotifList"></div>
+      </section>
+
+      <!-- ============ SETTINGS ============ -->
+      <section class="view" id="view-settings">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_settings">Settings</div><div class="page-sub" data-i18n="settings_sub">Business, account, notifications and security</div></div></div>
+        <div class="split">
+          <div class="panel">
+            <div class="section-title" style="margin-bottom:12px;" data-i18n="security_title">Security</div>
+            <div class="legend-row"><span data-i18n="s_2fa">Two-factor authentication</span><b style="color:var(--green)" data-i18n="s_enabled">Enabled</b></div>
+            <div class="legend-row"><span data-i18n="s_loginhistory">Login history</span><a href="#" style="color:var(--teal)" data-i18n="s_view">View →</a></div>
+            <div class="legend-row"><span data-i18n="s_activesessions">Active sessions</span><a href="#" style="color:var(--teal)" data-i18n="s_manage">Manage →</a></div>
+            <div class="legend-row"><span data-i18n="s_password">Password</span><a href="#" style="color:var(--teal)" data-i18n="s_change">Change →</a></div>
+          </div>
+          <div class="panel">
+            <div class="section-title" style="margin-bottom:12px;" data-i18n="general_title">General</div>
+            <div class="legend-row"><span data-i18n="s_email">Email</span><b>hello@urbancoffee.city</b></div>
+            <div class="legend-row"><span data-i18n="s_phone">Phone</span><b>+20 10 000 0000</b></div>
+            <div class="legend-row"><span data-i18n="s_defaultlang">Language</span><b data-i18n="s_english">English</b></div>
+            <div class="legend-row"><span data-i18n="s_payout">Payout method</span><b data-i18n="s_bank">Bank transfer</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HELP ============ -->
+      <section class="view" id="view-help">
+        <div class="page-head"><div><div class="page-title" data-i18n="nv_help">Help Center</div><div class="page-sub" data-i18n="help_sub">Guides, FAQs and support tickets</div></div><button class="btn pri" data-i18n="new_ticket">+ New Ticket</button></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th data-i18n="col_ticket">Ticket</th><th data-i18n="col_topic">Topic</th><th data-i18n="col_date">Date</th><th data-i18n="col_status">Status</th></tr></thead>
+          <tbody id="ticketTbody"></tbody>
+        </table></div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL / DRAWER / TOAST ===================== -->
+<div class="overlay" id="confirmOverlay">
+  <div class="modal">
+    <h3 id="confirmTitle">Confirm Action</h3>
+    <p class="mm" id="confirmSub"></p>
+    <div id="confirmExtra"></div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="confirmCancel" data-i18n="cancel">Cancel</button>
+      <button class="btn pri" id="confirmOk" data-i18n="confirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<div class="drawer" id="profileDrawer">
+  <div class="drawer-head">
+    <div><div style="font-family:var(--ff-d); font-weight:700; font-size:18px;" id="drawerName">—</div><div class="page-sub" id="drawerSub">—</div></div>
+    <button class="drawer-close" id="drawerClose">✕</button>
+  </div>
+  <div id="drawerBody"></div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+import { spawn } from 'node:child_process'
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { join } from 'node:path'
+
+const root = join(import.meta.dirname, '..')
+const dbPath = join(root, 'data', 'phase2-test.sqlite')
+const port = 3012
+const base = `http://127.0.0.1:${port}`
+const require = createRequire(import.meta.url)
+const initSqlJs = require('sql.js')
+if (existsSync(dbPath)) rmSync(dbPath)
+const children = []
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+const start = () => { const child = spawn(process.execPath, ['server/production-api.js'], { cwd: root, env: { ...process.env, QUORB_DATABASE_PATH: dbPath, QUORB_PORT: String(port), QUORB_LOCATION_STALE_MS: '1000' }, stdio: ['ignore', 'pipe', 'pipe'] }); child.stdout.on('data', (data) => process.stdout.write(`[api] ${data}`)); child.stderr.on('data', (data) => process.stderr.write(`[api] ${data}`)); children.push(child); return child }
+const stop = (child) => new Promise((resolve) => { child.once('exit', resolve); child.kill(); setTimeout(() => { try { child.kill('SIGKILL') } catch {} }, 1500) })
+const ready = async () => { for (let i = 0; i < 50; i += 1) { try { if ((await fetch(`${base}/api/health`)).ok) return } catch {} await wait(100) } throw new Error('API did not start') }
+class Jar { values = new Map(); absorb(response) { const headers = response.headers.getSetCookie?.() ?? [response.headers.get('set-cookie')].filter(Boolean); for (const header of headers) { const [pair] = header.split(';'); const [name, value] = pair.split('='); this.values.set(name, decodeURIComponent(value)) } } cookie() { return [...this.values].map(([name, value]) => `${name}=${encodeURIComponent(value)}`).join('; ') } }
+const call = async (jar, path, options = {}) => { const headers = { ...(options.body === undefined ? {} : { 'Content-Type': 'application/json' }), ...(options.headers ?? {}) }; if (jar) { headers.Cookie = jar.cookie(); if (options.method && options.method !== 'GET') headers['x-csrf-token'] = jar.values.get('quorb_csrf') ?? '' } const response = await fetch(`${base}${path}`, { ...options, headers, body: options.body === undefined ? undefined : JSON.stringify(options.body) }); if (jar) jar.absorb(response); const text = await response.text(); let data = null; try { data = text ? JSON.parse(text) : null } catch { data = text } return { status: response.status, data } }
+const assert = (condition, message) => { if (!condition) throw new Error(`FAIL: ${message}`); console.log(`PASS: ${message}`) }
+const user = async (name, email) => { const password = 'Phase2!pass123'; const registration = await call(null, '/api/auth/register', { method: 'POST', body: { name, email, password } }); assert([201, 409].includes(registration.status), `register ${email}`); const jar = new Jar(); const login = await call(jar, '/api/auth/login', { method: 'POST', body: { email, password } }); assert(login.status === 200, `login ${email}`); const me = await call(jar, '/api/auth/me'); assert(me.status === 200, `session ${email}`); return { jar, user: me.data.user } }
+
+let server
+try {
+  server = start(); await ready()
+  assert((await call(null, '/api/auth/register', { method: 'POST', body: { name: 'Phase 2 Admin', email: 'phase2-admin@example.test', password: 'Phase2!pass123' } })).status === 201, 'seed isolated admin')
+  await stop(server)
+  const SQL = await initSqlJs(); const db = new SQL.Database(readFileSync(dbPath)); const roleId = db.exec("SELECT id FROM roles WHERE name='Super Admin'")[0].values[0][0]; db.run('UPDATE users SET role_id=? WHERE email=?', [roleId, 'phase2-admin@example.test']); writeFileSync(dbPath, Buffer.from(db.export())); db.close()
+  server = start(); await ready()
+  const admin = await user('Phase 2 Admin', 'phase2-admin@example.test'); assert(admin.user.role === 'Super Admin', 'isolated admin has approval permission')
+  const seller = await user('Phase 2 Seller', 'phase2-seller@example.test'); assert((await call(seller.jar, '/api/stores/apply', { method: 'POST', body: { name: 'Phase 2 Store', address: 'Pickup Street', category: 'General' } })).status === 201, 'seller applies for store')
+  const storeApps = await call(admin.jar, '/api/admin/store-applications'); const storeApp = storeApps.data.find((item) => item.email === 'phase2-seller@example.test'); assert(Boolean(storeApp), 'admin sees store application'); assert((await call(admin.jar, `/api/admin/store-applications/${storeApp.id}/review`, { method: 'POST', body: { decision: 'approved' } })).status === 200, 'admin approves seller store')
+  const store = (await call(seller.jar, '/api/stores/mine')).data[0]; const product = (await call(seller.jar, '/api/products', { method: 'POST', body: { storeId: store.id, title: 'Delivery Product', category: 'General', price: 100, stock: 2 } })).data; assert(Boolean(product.id), 'seller creates product for delivery order')
+  const customer = await user('Phase 2 Customer', 'phase2-customer@example.test'); assert((await call(customer.jar, '/api/cart/items', { method: 'POST', body: { productId: product.id, quantity: 1 } })).status === 200, 'customer adds product')
+  const address = { recipient_name: 'Phase 2 Customer', phone: '01000000003', address_line: 'Delivery Address', city: 'Dairout', latitude: 27.557, longitude: 30.812 }
+  assert((await call(admin.jar, '/api/admin/delivery/fee-policy', { method: 'PATCH', body: { baseFee: 60, perKmFee: 0, freeThreshold: 1000, agentFee: 20 } })).status === 200, 'admin changes delivery fee policy before checkout')
+  const quote = await call(customer.jar, '/api/delivery/fee-quote', { method: 'POST', body: { address } }); assert(quote.status === 200 && quote.data.deliveryFee === 60, 'customer receives updated delivery fee quote before checkout')
+  const order = (await call(customer.jar, '/api/orders', { method: 'POST', body: { paymentMethod: 'cash_on_delivery', address } })).data; assert(Boolean(order.id) && order.delivery_fee === 60 && order.delivery_fee_policy.base_fee === 60, 'customer creates order with historical delivery fee policy')
+  assert((await call(admin.jar, '/api/admin/delivery/fee-policy', { method: 'PATCH', body: { baseFee: 80, perKmFee: 0, freeThreshold: 1000, agentFee: 20 } })).status === 200, 'admin changes policy for future orders only')
+  const unchangedOrder = await call(customer.jar, `/api/orders/${order.id}`); assert(unchangedOrder.data.delivery_fee === 60 && unchangedOrder.data.invoice.delivery_fee === 60, 'confirmed order and invoice keep their historical fee')
+  assert((await call(seller.jar, `/api/orders/${order.id}/status`, { method: 'PATCH', body: { status: 'Confirmed', note: 'Seller accepted order' } })).status === 200, 'seller confirms order')
+  assert((await call(seller.jar, `/api/orders/${order.id}/status`, { method: 'PATCH', body: { status: 'Preparing', note: 'Seller is preparing order' } })).status === 200, 'seller prepares order')
+  assert((await call(seller.jar, `/api/orders/${order.id}/status`, { method: 'PATCH', body: { status: 'Ready for Pickup', note: 'Order is ready for pickup' } })).status === 200, 'seller marks order ready for pickup')
+  const courier = await user('Phase 2 Courier', 'phase2-courier@example.test'); assert((await call(courier.jar, '/api/delivery/apply', { method: 'POST', body: { vehicleType: 'Motorcycle', phone: '01000000004', coverageArea: 'Dairout' } })).status === 201, 'courier applies')
+  const deliveryApps = await call(admin.jar, '/api/admin/delivery-applications'); const deliveryApp = deliveryApps.data.find((item) => item.email === 'phase2-courier@example.test'); assert(Boolean(deliveryApp), 'admin sees courier application'); assert((await call(admin.jar, `/api/admin/delivery-applications/${deliveryApp.id}/review`, { method: 'POST', body: { decision: 'approved' } })).status === 200, 'admin approves courier')
+  assert((await call(courier.jar, '/api/auth/me')).data.user.role === 'Delivery', 'approved courier receives Delivery role')
+  assert((await call(courier.jar, '/api/delivery/location-sharing', { method: 'PATCH', body: { enabled: true } })).status === 200, 'courier explicitly enables location sharing')
+  const agent = (await call(admin.jar, '/api/admin/delivery/agents')).data.find((item) => item.email === 'phase2-courier@example.test'); assert(Boolean(agent), 'admin sees approved courier'); assert((await call(admin.jar, `/api/admin/delivery/agents/${agent.id}/status`, { method: 'PATCH', body: { status: 'available' } })).status === 200, 'admin makes courier available')
+  const otherCourier = await user('Phase 2 Other Courier', 'phase2-other-courier@example.test'); assert((await call(otherCourier.jar, '/api/delivery/apply', { method: 'POST', body: { vehicleType: 'Bicycle', phone: '01000000005', coverageArea: 'Dairout' } })).status === 201, 'second courier applies')
+  const otherApp = (await call(admin.jar, '/api/admin/delivery-applications')).data.find((item) => item.email === 'phase2-other-courier@example.test'); assert((await call(admin.jar, `/api/admin/delivery-applications/${otherApp.id}/review`, { method: 'POST', body: { decision: 'approved' } })).status === 200, 'admin approves second courier')
+  const task = await call(admin.jar, '/api/admin/delivery/tasks', { method: 'POST', body: { orderId: order.id } }); assert(task.status === 201 && task.data.status === 'Assigned', 'admin creates delivery task linked to order')
+  assert((await call(admin.jar, `/api/admin/delivery/tasks/${task.data.id}/assign`, { method: 'PATCH', body: { agentId: agent.id } })).status === 200, 'admin assigns delivery task')
+  assert((await call(customer.jar, '/api/delivery/tasks')).status === 403, 'customer cannot access delivery tasks')
+  assert((await call(otherCourier.jar, `/api/delivery/tasks/${task.data.id}/accept`, { method: 'POST' })).status === 404, 'another courier cannot accept an unassigned task')
+  assert((await call(courier.jar, `/api/delivery/tasks/${task.data.id}/accept`, { method: 'POST' })).status === 200, 'courier accepts assigned task')
+  assert((await call(courier.jar, `/api/delivery/tasks/${task.data.id}/location`, { method: 'POST', body: { latitude: 27.558, longitude: 30.813, note: 'On route' } })).status === 200, 'courier records real delivery location')
+  const liveOrder = await call(customer.jar, `/api/orders/${order.id}`); assert(liveOrder.data.delivery.location && liveOrder.data.delivery.location.isStale === false, 'customer sees a fresh shared courier location')
+  await wait(1100)
+  const staleOrder = await call(customer.jar, `/api/orders/${order.id}`); assert(staleOrder.data.delivery.location && staleOrder.data.delivery.location.isStale === true, 'customer sees stale location marked as not live')
+  assert((await call(courier.jar, `/api/delivery/tasks/${task.data.id}/status`, { method: 'PATCH', body: { status: 'Picked Up' } })).status === 200, 'courier marks order as picked up')
+  assert((await call(courier.jar, `/api/delivery/tasks/${task.data.id}/status`, { method: 'PATCH', body: { status: 'Out for Delivery' } })).status === 200, 'courier starts delivery')
+  const missingProof = await call(courier.jar, `/api/delivery/tasks/${task.data.id}/status`, { method: 'PATCH', body: { status: 'Delivered', proofNote: '   ' } }); const taskAfterMissingProof = (await call(courier.jar, '/api/delivery/tasks')).data.find((item) => item.id === task.data.id); assert(missingProof.status === 400 && taskAfterMissingProof.status === 'Out for Delivery', 'delivery cannot be completed without an actual proof note')
+  const delivered = await call(courier.jar, `/api/delivery/tasks/${task.data.id}/status`, { method: 'PATCH', body: { status: 'Delivered', proofNote: 'Delivered to recipient' } }); assert(delivered.status === 200 && delivered.data.status === 'Delivered', 'courier completes delivery with proof')
+  const finalOrder = await call(customer.jar, `/api/orders/${order.id}`); assert(finalOrder.status === 200 && finalOrder.data.status === 'Delivered' && finalOrder.data.delivery.locations.length === 1 && finalOrder.data.delivery.location.isStale === true, 'customer sees last courier location marked as not live after delivery')
+  const firstWallet = await call(customer.jar, '/api/wallet'); const deliveredRewardEntries = firstWallet.data?.qcoin ? (await call(customer.jar, '/api/rewards')).data.ledger.filter((entry) => entry.reference === `order-reward:${order.id}`) : []; assert(firstWallet.status === 200 && firstWallet.data.qcoin.earned >= 1 && deliveredRewardEntries.length === 1, 'delivery grants Q Coins once and records the order reward ledger entry')
+  const couponCreate = await call(admin.jar, '/api/admin/coupons', { method: 'POST', body: { code: 'QPHASE2', title: 'Phase 2 coupon', discountType: 'fixed', discountValue: 10, minimumOrder: 50, coinCost: 1, usageLimit: 1, perUserLimit: 1 } }); assert(couponCreate.status === 201, 'admin creates a server-backed coupon')
+  const redeem = await call(customer.jar, `/api/rewards/coupons/${couponCreate.data.id}/redeem`, { method: 'POST', body: {} }); assert(redeem.status === 201, 'customer redeems the coupon with Q Coins')
+  assert((await call(customer.jar, `/api/rewards/coupons/${couponCreate.data.id}/redeem`, { method: 'POST', body: {} })).status === 409, 'same customer cannot redeem the one-use coupon twice')
+  assert((await call(customer.jar, '/api/cart/items', { method: 'POST', body: { productId: product.id, quantity: 1 } })).status === 200, 'customer adds a second eligible product to cart')
+  const couponOrder = await call(customer.jar, '/api/orders', { method: 'POST', body: { paymentMethod: 'cash_on_delivery', couponCode: 'QPHASE2', address } }); assert(couponOrder.status === 201 && couponOrder.data.invoice.discount === 10, 'coupon is validated and applied by the server in a qualifying order')
+  assert((await call(customer.jar, '/api/orders', { method: 'POST', body: { paymentMethod: 'cash_on_delivery', couponCode: 'QPHASE2', address } })).status === 400, 'coupon is rejected after reaching its usage limit')
+  const refunded = await call(admin.jar, `/api/orders/${order.id}/refund`, { method: 'POST', body: { reason: 'QA refund policy verification' } }); assert(refunded.status === 200 && refunded.data.status === 'Cancelled', 'admin refund workflow cancels the delivered order')
+  const reversedWallet = await call(customer.jar, '/api/wallet'); const reverseLedger = (await call(customer.jar, '/api/rewards')).data.ledger.filter((entry) => entry.reference === `order-reward-refund:${order.id}`); assert(reversedWallet.status === 200 && reverseLedger.length === 1, 'refund reverses the earned Q Coins once and records the reversal ledger entry')
+  const earnings = await call(courier.jar, '/api/delivery/earnings'); assert(earnings.status === 200 && earnings.data.length === 1 && earnings.data[0].status === 'accrued', 'completed delivery creates one unpaid courier earning')
+  assert((await call(admin.jar, `/api/admin/delivery/earnings/${earnings.data[0].id}/settle`, { method: 'POST', body: { settlementReference: 'PHASE2-SETTLEMENT-001' } })).status === 200, 'admin records actual courier settlement')
+  assert((await call(admin.jar, `/api/admin/delivery/earnings/${earnings.data[0].id}/settle`, { method: 'POST', body: { settlementReference: 'PHASE2-SETTLEMENT-REPEAT' } })).status === 409, 'courier earning cannot be settled twice')
+  await stop(server); console.log('PHASE2_DELIVERY_E2E_RESULT=PASS')
+} catch (error) { console.error(`PHASE2_DELIVERY_E2E_RESULT=FAIL: ${error.message}`); process.exitCode = 1 } finally { for (const child of children) { if (!child.killed) try { child.kill('SIGKILL') } catch {} } if (existsSync(dbPath)) rmSync(dbPath) }
